@@ -1,0 +1,340 @@
+<?xml version="1.0"?>
+<h:html xmlns="http://www.w3.org/2002/xforms"
+        xmlns:h="http://www.w3.org/1999/xhtml"
+        xmlns:ev="http://www.w3.org/2001/xml-events"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        xmlns:jr="http://openrosa.org/javarosa"
+        xmlns:orx="http://openrosa.org/xforms">
+  <h:head>
+    <h:title>Biometric enrolment (Simprints)</h:title>
+    <model>
+      <itext>
+        <translation lang="en">
+          <text id="/data/inputs/contact/name:label">
+            <value>Person</value>
+          </text>
+          <text id="/data/inputs/contact/parent/_id:label">
+            <value>Organisational unit (module ID)</value>
+          </text>
+          <text id="/data/simprints_launcher:label">
+            <value>Press the button below to enrol this person in Simprints</value>
+          </text>
+          <text id="/data/results/guid:label">
+            <value>Returned Simprints subject ID</value>
+          </text>
+          <text id="/data/results/biometrics_complete:label">
+            <value>Biometric flow completed?</value>
+          </text>
+        </translation>
+      </itext>
+      <instance>
+        <data id="simprints:person:biometric_enroll"
+              prefix="J1!simprints:person:biometric_enroll!"
+              delimiter="#"
+              version="2025-11-11-01">
+          <inputs>
+            <user>
+              <contact_id/>
+              <facility_id/>
+              <name/>
+            </user>
+            <contact>
+              <_id/>
+              <_rev/>
+              <type/>
+              <contact_type/>
+              <name/>
+              <short_name/>
+              <date_of_birth/>
+              <date_of_birth_method/>
+              <sex/>
+              <phone/>
+              <phone_alternate/>
+              <role/>
+              <role_other/>
+              <external_id/>
+              <patient_id/>
+              <reported_date/>
+              <passive_delete/>
+              <date_of_death/>
+              <date_of_death_reason/>
+              <alive/>
+              <notes/>
+              <parent>
+                <_id/>
+                <name/>
+              </parent>
+              <simprints_subject_id/>
+              <meta>
+                <created_by/>
+                <created_by_person_uuid/>
+                <created_by_place_uuid/>
+                <last_edited_by/>
+                <last_edited_by_person_uuid/>
+                <last_edited_by_place_uuid/>
+              </meta>
+            </contact>
+          </inputs>
+          <info>
+            <module_name/>
+            <module_id/>
+            <enrolment_payload_string/>
+            <raw_response_unescaped/>
+            <enrolment_guid_from_payload/>
+            <new_guid_clean/>
+            <should_update_guid/>
+            <guid_to_persist/>
+          </info>
+          <simprints_launcher>
+            <action>com.simprints.id.REGISTER</action>
+            <packageName>com.simprints.id</packageName>
+            <android-app-inputs>
+              <projectId/>
+              <moduleId/>
+              <userId/>
+              <versionCode/>
+            </android-app-inputs>
+            <android-app-outputs>
+              <biometricsComplete/>
+              <deviceId/>
+              <appVersionName/>
+              <subjectActions/>
+              <raw_response/>
+              <enrolment/>
+            </android-app-outputs>
+          </simprints_launcher>
+          <results>
+            <guid/>
+            <biometrics_complete/>
+            <device_id/>
+            <app_version/>
+          </results>
+          <contact_doc db-doc="true">
+            <_id/>
+            <_rev/>
+            <type/>
+            <contact_type/>
+            <reported_date/>
+            <patient_id/>
+            <name/>
+            <short_name/>
+            <date_of_birth/>
+            <date_of_birth_method/>
+            <sex/>
+            <phone/>
+            <phone_alternate/>
+            <role/>
+            <role_other/>
+            <external_id/>
+            <simprints_subject_id/>
+            <notes/>
+            <passive_delete/>
+            <date_of_death/>
+            <date_of_death_reason/>
+            <alive/>
+            <parent>
+              <_id/>
+              <name/>
+            </parent>
+            <meta>
+              <created_by/>
+              <created_by_person_uuid/>
+              <created_by_place_uuid/>
+              <last_edited_by/>
+              <last_edited_by_person_uuid/>
+              <last_edited_by_place_uuid/>
+            </meta>
+          </contact_doc>
+          <meta>
+            <instanceID/>
+          </meta>
+        </data>
+      </instance>
+      <instance id="contact-summary"/>
+      <instance id="user-contact-summary"/>
+      <bind nodeset="/data/inputs" relevant="false()"/>
+      <bind nodeset="/data/inputs/user/contact_id" type="string"/>
+      <bind nodeset="/data/inputs/user/facility_id" type="string"/>
+      <bind nodeset="/data/inputs/user/name" type="string"/>
+      <bind nodeset="/data/inputs/contact/_id" type="string" required="true()"/>
+      <bind nodeset="/data/inputs/contact/_rev" type="string"/>
+      <bind nodeset="/data/inputs/contact/type" type="string"/>
+      <bind nodeset="/data/inputs/contact/contact_type" type="string"/>
+      <bind nodeset="/data/inputs/contact/name" type="string"/>
+      <bind nodeset="/data/inputs/contact/short_name" type="string"/>
+      <bind nodeset="/data/inputs/contact/date_of_birth" type="string"/>
+      <bind nodeset="/data/inputs/contact/date_of_birth_method" type="string"/>
+      <bind nodeset="/data/inputs/contact/sex" type="string"/>
+      <bind nodeset="/data/inputs/contact/phone" type="string"/>
+      <bind nodeset="/data/inputs/contact/phone_alternate" type="string"/>
+      <bind nodeset="/data/inputs/contact/role" type="string"/>
+      <bind nodeset="/data/inputs/contact/role_other" type="string"/>
+      <bind nodeset="/data/inputs/contact/external_id" type="string"/>
+      <bind nodeset="/data/inputs/contact/patient_id" type="string"/>
+      <bind nodeset="/data/inputs/contact/reported_date" type="string"/>
+      <bind nodeset="/data/inputs/contact/passive_delete" type="string"/>
+      <bind nodeset="/data/inputs/contact/date_of_death" type="string"/>
+      <bind nodeset="/data/inputs/contact/date_of_death_reason" type="string"/>
+      <bind nodeset="/data/inputs/contact/alive" type="string"/>
+      <bind nodeset="/data/inputs/contact/notes" type="string"/>
+      <bind nodeset="/data/inputs/contact/parent/_id" type="string"/>
+      <bind nodeset="/data/inputs/contact/parent/name" type="string"/>
+      <bind nodeset="/data/inputs/contact/meta/created_by" type="string"/>
+      <bind nodeset="/data/inputs/contact/meta/created_by_person_uuid" type="string"/>
+      <bind nodeset="/data/inputs/contact/meta/created_by_place_uuid" type="string"/>
+      <bind nodeset="/data/inputs/contact/meta/last_edited_by" type="string"/>
+      <bind nodeset="/data/inputs/contact/meta/last_edited_by_person_uuid" type="string"/>
+      <bind nodeset="/data/inputs/contact/meta/last_edited_by_place_uuid" type="string"/>
+      <bind nodeset="/data/info/module_id" type="string" calculate="if(string-length(normalize-space( /data/inputs/contact/parent/_id )) &gt; 0,  /data/inputs/contact/parent/_id , 'default')" readonly="true()"/>
+      <bind nodeset="/data/inputs/contact/simprints_subject_id" type="string"/>
+      <bind nodeset="/data/info/module_name" type="string" calculate="if(string-length(normalize-space( /data/inputs/contact/parent/name )) &gt; 0,  /data/inputs/contact/parent/name , '')" readonly="true()"/>
+      <bind nodeset="/data/info/raw_response_unescaped" type="string" calculate=" translate( /data/simprints_launcher/android-app-outputs/raw_response , '&#92;', '' ) " readonly="true()"/>
+      <bind nodeset="/data/info/enrolment_payload_string" type="string" calculate="if(string-length(normalize-space( /data/simprints_launcher/android-app-outputs/enrolment )) &gt; 0,
+            /data/simprints_launcher/android-app-outputs/enrolment,
+            ''
+        )" readonly="true()"/>
+      <bind nodeset="/data/info/enrolment_guid_from_payload" type="string" calculate="if(
+            string-length(normalize-space( /data/info/enrolment_payload_string )) &gt; 0 and
+            contains( /data/info/enrolment_payload_string , '&quot;guid&quot;:&quot;'),
+            substring-before(
+              substring-after( /data/info/enrolment_payload_string , '&quot;guid&quot;:&quot;'),
+              '&quot;'
+            ),
+            if(
+              string-length(normalize-space( /data/info/raw_response_unescaped )) &gt; 0 and
+              contains( /data/info/raw_response_unescaped , '&quot;enrolment&quot;') and
+              contains( /data/info/raw_response_unescaped , '&quot;guid&quot;:&quot;'),
+              substring-before(
+                substring-after(
+                  substring-after( /data/info/raw_response_unescaped , '&quot;enrolment&quot;') ,
+                  '&quot;guid&quot;:&quot;'
+                ),
+                '&quot;'
+              ),
+              ''
+            )
+        )" readonly="true()"/>
+      <bind nodeset="/data/info/new_guid_clean" type="string" calculate="normalize-space( /data/results/guid )" readonly="true()"/>
+      <bind nodeset="/data/info/should_update_guid" type="string" calculate="if(string-length(normalize-space( /data/info/new_guid_clean )) &gt; 0 and normalize-space( /data/info/new_guid_clean )  !=  normalize-space( /data/inputs/contact/simprints_subject_id ), 'true', 'false')" readonly="true()"/>
+      <bind nodeset="/data/info/guid_to_persist" type="string" calculate="if( /data/info/should_update_guid  = 'true',  /data/info/new_guid_clean , '')" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/action" type="string" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/packageName" type="string" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-inputs/projectId" type="string" calculate="'SIMPRINTS_PROJECT_ID'" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-inputs/moduleId" type="string" calculate="if(string-length(normalize-space( /data/info/module_name )) &gt; 0,  /data/info/module_name , /data/info/module_id)" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-inputs/userId" type="string" calculate=" /data/inputs/user/name " readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-inputs/versionCode" type="int" calculate="20250102" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-outputs/biometricsComplete" type="string" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-outputs/deviceId" type="string" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-outputs/appVersionName" type="string" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-outputs/subjectActions" type="string" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-outputs/raw_response" type="string" readonly="true()"/>
+      <bind nodeset="/data/simprints_launcher/android-app-outputs/enrolment" type="string" readonly="true()"/>
+      <bind nodeset="/data/results/guid" type="string"
+            calculate="if(string-length(normalize-space( /data/info/enrolment_guid_from_payload )) &gt; 0,
+                         /data/info/enrolment_guid_from_payload,
+                         if(string-length(normalize-space( /data/info/enrolment_payload_string )) &gt; 0,
+                            /data/info/enrolment_payload_string,
+                            /data/simprints_launcher/android-app-outputs/raw_response)
+            )" readonly="true()"/>
+      <bind nodeset="/data/results/biometrics_complete" type="string" calculate=" /data/simprints_launcher/android-app-outputs/biometricsComplete " readonly="true()"/>
+      <bind nodeset="/data/results/device_id" type="string" calculate=" /data/simprints_launcher/android-app-outputs/deviceId " readonly="true()"/>
+      <bind nodeset="/data/results/app_version" type="string" calculate=" /data/simprints_launcher/android-app-outputs/appVersionName " readonly="true()"/>
+      <bind nodeset="/data/contact_doc" relevant=" /data/info/should_update_guid  = 'true'"/>
+      <bind nodeset="/data/contact_doc/_id" type="string" calculate=" /data/inputs/contact/_id " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/_rev" type="string" calculate=" /data/inputs/contact/_rev " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/type" type="string" calculate="if(string-length(normalize-space( /data/inputs/contact/type )) &gt; 0,  /data/inputs/contact/type , 'person')" readonly="true()"/>
+      <bind nodeset="/data/contact_doc/contact_type" type="string" calculate=" /data/inputs/contact/contact_type " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/reported_date" type="string" calculate=" /data/inputs/contact/reported_date " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/patient_id" type="string" calculate=" /data/inputs/contact/patient_id " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/name" type="string" calculate=" /data/inputs/contact/name " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/short_name" type="string" calculate=" /data/inputs/contact/short_name " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/date_of_birth" type="string" calculate=" /data/inputs/contact/date_of_birth " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/date_of_birth_method" type="string" calculate=" /data/inputs/contact/date_of_birth_method " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/sex" type="string" calculate=" /data/inputs/contact/sex " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/phone" type="string" calculate=" /data/inputs/contact/phone " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/phone_alternate" type="string" calculate=" /data/inputs/contact/phone_alternate " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/role" type="string" calculate=" /data/inputs/contact/role " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/role_other" type="string" calculate=" /data/inputs/contact/role_other " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/external_id" type="string" calculate=" /data/inputs/contact/external_id " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/notes" type="string" calculate=" /data/inputs/contact/notes " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/passive_delete" type="string" calculate=" /data/inputs/contact/passive_delete " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/date_of_death" type="string" calculate=" /data/inputs/contact/date_of_death " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/date_of_death_reason" type="string" calculate=" /data/inputs/contact/date_of_death_reason " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/alive" type="string" calculate=" /data/inputs/contact/alive " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/parent/_id" type="string" calculate=" /data/inputs/contact/parent/_id " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/parent/name" type="string" calculate=" /data/inputs/contact/parent/name " readonly="true()"/>
+      <bind nodeset="/data/contact_doc/simprints_subject_id" type="string" calculate="if(string-length(normalize-space( /data/info/guid_to_persist )) &gt; 0,  /data/info/guid_to_persist ,  /data/inputs/contact/simprints_subject_id )" readonly="true()"/>
+      <bind nodeset="/data/contact_doc/meta/created_by" type="string" calculate="if(string-length(normalize-space( /data/inputs/contact/meta/created_by )) &gt; 0,  /data/inputs/contact/meta/created_by ,  /data/inputs/user/name )" readonly="true()"/>
+      <bind nodeset="/data/contact_doc/meta/created_by_person_uuid" type="string" calculate="if(string-length(normalize-space( /data/inputs/contact/meta/created_by_person_uuid )) &gt; 0,  /data/inputs/contact/meta/created_by_person_uuid ,  /data/inputs/user/contact_id )" readonly="true()"/>
+      <bind nodeset="/data/contact_doc/meta/created_by_place_uuid" type="string" calculate="if(string-length(normalize-space( /data/inputs/contact/meta/created_by_place_uuid )) &gt; 0,  /data/inputs/contact/meta/created_by_place_uuid ,  /data/inputs/user/facility_id )" readonly="true()"/>
+      <bind nodeset="/data/contact_doc/meta/last_edited_by" type="string" calculate="if(string-length(normalize-space( /data/inputs/user/name )) &gt; 0,  /data/inputs/user/name ,  /data/inputs/contact/meta/last_edited_by )" readonly="true()"/>
+      <bind nodeset="/data/contact_doc/meta/last_edited_by_person_uuid" type="string" calculate="if(string-length(normalize-space( /data/inputs/user/contact_id )) &gt; 0,  /data/inputs/user/contact_id ,  /data/inputs/contact/meta/last_edited_by_person_uuid )" readonly="true()"/>
+      <bind nodeset="/data/contact_doc/meta/last_edited_by_place_uuid" type="string" calculate="if(string-length(normalize-space( /data/inputs/user/facility_id )) &gt; 0,  /data/inputs/user/facility_id ,  /data/inputs/contact/meta/last_edited_by_place_uuid )" readonly="true()"/>
+      <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" calculate="concat('uuid:', uuid())"/>
+    </model>
+  </h:head>
+  <h:body>
+    <group ref="/data/inputs/contact">
+      <input ref="/data/inputs/contact/name">
+        <label ref="jr:itext('/data/inputs/contact/name:label')"/>
+      </input>
+      <input ref="/data/info/module_name">
+        <label>Organisational unit</label>
+      </input>
+      <input ref="/data/info/module_id" appearance="hidden">
+        <label ref="jr:itext('/data/inputs/contact/parent/_id:label')"/>
+      </input>
+    </group>
+    <group appearance="android-app-launcher field-list" ref="/data/simprints_launcher">
+      <label ref="jr:itext('/data/simprints_launcher:label')"/>
+      <input ref="/data/simprints_launcher/action" appearance="hidden">
+        <label>action</label>
+      </input>
+      <input ref="/data/simprints_launcher/packageName" appearance="hidden">
+        <label>packageName</label>
+      </input>
+      <group appearance="android-app-inputs" ref="/data/simprints_launcher/android-app-inputs">
+        <input ref="/data/simprints_launcher/android-app-inputs/projectId" appearance="hidden">
+          <label>projectId</label>
+        </input>
+        <input ref="/data/simprints_launcher/android-app-inputs/moduleId" appearance="hidden">
+          <label>moduleId</label>
+        </input>
+        <input ref="/data/simprints_launcher/android-app-inputs/userId" appearance="hidden">
+          <label>userId</label>
+        </input>
+        <input ref="/data/simprints_launcher/android-app-inputs/versionCode" appearance="hidden">
+          <label>versionCode</label>
+        </input>
+      </group>
+      <group appearance="android-app-outputs" ref="/data/simprints_launcher/android-app-outputs">
+        <input ref="/data/simprints_launcher/android-app-outputs/biometricsComplete" appearance="hidden">
+          <label>biometricsComplete</label>
+        </input>
+        <input ref="/data/simprints_launcher/android-app-outputs/deviceId" appearance="hidden">
+          <label>deviceId</label>
+        </input>
+        <input ref="/data/simprints_launcher/android-app-outputs/appVersionName" appearance="hidden">
+          <label>appVersionName</label>
+        </input>
+        <input ref="/data/simprints_launcher/android-app-outputs/subjectActions" appearance="hidden">
+          <label>subjectActions</label>
+        </input>
+        <input ref="/data/simprints_launcher/android-app-outputs/raw_response" appearance="hidden">
+          <label>raw_response</label>
+        </input>
+        <input ref="/data/simprints_launcher/android-app-outputs/enrolment" appearance="hidden">
+          <label>enrolment</label>
+        </input>
+      </group>
+    </group>
+    <group ref="/data/results">
+      <input ref="/data/results/guid">
+        <label ref="jr:itext('/data/results/guid:label')"/>
+      </input>
+      <input ref="/data/results/biometrics_complete">
+        <label ref="jr:itext('/data/results/biometrics_complete:label')"/>
+      </input>
+    </group>
+  </h:body>
+</h:html>

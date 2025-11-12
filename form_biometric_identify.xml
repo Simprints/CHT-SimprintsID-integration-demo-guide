@@ -1,0 +1,381 @@
+<?xml version="1.0"?>
+<h:html xmlns="http://www.w3.org/2002/xforms"
+        xmlns:h="http://www.w3.org/1999/xhtml"
+        xmlns:ev="http://www.w3.org/2001/xml-events"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        xmlns:jr="http://openrosa.org/javarosa"
+        xmlns:orx="http://openrosa.org/xforms">
+  <h:head>
+    <h:title>Biometric identification (Simprints)</h:title>
+    <model>
+      <itext>
+        <translation lang="en">
+          <text id="/data/workflow/simprints_launcher:label">
+            <value>Press **Launch app** to run Simprints ID identification. Return to this form once SID lists the best matches.</value>
+          </text>
+          <text id="/data/workflow/matches:label">
+            <value>Top Simprints matches (read-only)</value>
+          </text>
+          <text id="/data/workflow/matches/match_1:label">
+            <value>Match #1</value>
+          </text>
+          <text id="/data/workflow/matches/match_2:label">
+            <value>Match #2</value>
+          </text>
+          <text id="/data/workflow/matches/match_3:label">
+            <value>Match #3</value>
+          </text>
+          <text id="/data/workflow/matches/match_4:label">
+            <value>Match #4</value>
+          </text>
+          <text id="/data/workflow/matches/match_5:label">
+            <value>Match #5</value>
+          </text>
+          <text id="/data/workflow/matches/match_1/guid:label">
+            <value>Subject GUID</value>
+          </text>
+          <text id="/data/workflow/matches/match_1/confidence:label">
+            <value>Confidence score</value>
+          </text>
+          <text id="/data/workflow/matches/match_1/confidence_band:label">
+            <value>Confidence band</value>
+          </text>
+          <text id="/data/workflow/selection/match_outcome:label">
+            <value>How did you handle the SID result?</value>
+          </text>
+          <text id="/data/workflow/selection/match_outcome/linked:label">
+            <value>I linked one of the matches to a patient</value>
+          </text>
+          <text id="/data/workflow/selection/match_outcome/no_match:label">
+            <value>No matching patient was found</value>
+          </text>
+          <text id="/data/workflow/selection/linked_contact/_id:label">
+            <value>Search for the matching patient (paste or type GUID if needed)</value>
+          </text>
+          <text id="/data/workflow/selection/suggested_guid:label">
+            <value>Top Simprints GUID (copy/paste into the search box if helpful)</value>
+          </text>
+          <text id="/data/results/biometrics_complete:label">
+            <value>Biometrics flow completed (true/false)</value>
+          </text>
+        </translation>
+      </itext>
+      <instance>
+        <data id="simprints:utility:biometric_identify"
+              prefix="J1!simprints:utility:biometric_identify!"
+              delimiter="#"
+              version="2025-11-11-01">
+          <inputs>
+            <user>
+              <contact_id/>
+              <facility_id/>
+              <name/>
+            </user>
+          </inputs>
+          <info>
+            <module_name/>
+            <module_id/>
+            <raw_response_unescaped/>
+            <identification_payload_string/>
+            <identification_payload_unescaped/>
+            <identification_block/>
+            <identification_items_string/>
+            <matches_available/>
+          </info>
+          <workflow>
+            <simprints_launcher>
+            <action>com.simprints.id.IDENTIFY</action>
+            <packageName>com.simprints.id</packageName>
+            <android-app-inputs>
+              <projectId/>
+              <moduleId/>
+              <userId/>
+              <versionCode/>
+            </android-app-inputs>
+            <android-app-outputs>
+              <biometricsComplete/>
+              <sessionId/>
+              <deviceId/>
+              <appVersionName/>
+              <subjectActions/>
+              <raw_response/>
+              <identification/>
+              <refusalForm>
+                <reason/>
+                <extra/>
+              </refusalForm>
+            </android-app-outputs>
+            </simprints_launcher>
+            <matches>
+            <object_1_string/>
+            <object_2_string/>
+            <object_3_string/>
+            <object_4_string/>
+            <object_5_string/>
+            <tail_after_1/>
+            <tail_after_2/>
+            <tail_after_3/>
+            <tail_after_4/>
+            <match_1>
+              <guid/>
+              <confidence/>
+              <confidence_band/>
+            </match_1>
+            <match_2>
+              <guid/>
+              <confidence/>
+              <confidence_band/>
+            </match_2>
+            <match_3>
+              <guid/>
+              <confidence/>
+              <confidence_band/>
+            </match_3>
+            <match_4>
+              <guid/>
+              <confidence/>
+              <confidence_band/>
+            </match_4>
+            <match_5>
+              <guid/>
+              <confidence/>
+              <confidence_band/>
+            </match_5>
+            <match_count/>
+            </matches>
+            <selection>
+            <suggested_guid/>
+            <match_outcome/>
+            <linked_contact>
+              <_id/>
+              <name/>
+              <simprints_subject_id/>
+            </linked_contact>
+            </selection>
+          </workflow>
+          <results>
+            <biometrics_complete/>
+          </results>
+          <meta>
+            <instanceID/>
+          </meta>
+        </data>
+      </instance>
+      <instance id="contact-summary"/>
+      <instance id="user-contact-summary"/>
+      <bind nodeset="/data/inputs" relevant="false()"/>
+      <bind nodeset="/data/inputs/user/contact_id" type="string"/>
+      <bind nodeset="/data/inputs/user/facility_id" type="string"/>
+      <bind nodeset="/data/inputs/user/name" type="string"/>
+      <bind nodeset="/data/info/module_name" type="string" calculate="if(string-length(normalize-space(/data/inputs/user/facility_id)) &gt; 0, /data/inputs/user/facility_id, 'default-module')" readonly="true()"/>
+      <bind nodeset="/data/info/module_id" type="string" calculate=" /data/info/module_name " readonly="true()"/>
+      <bind nodeset="/data/info/raw_response_unescaped" type="string" calculate="translate(/data/workflow/simprints_launcher/android-app-outputs/raw_response, '&#92;', '')" readonly="true()"/>
+      <bind nodeset="/data/info/identification_payload_string" type="string" calculate="if(string-length(normalize-space(/data/workflow/simprints_launcher/android-app-outputs/identification)) &gt; 0, /data/workflow/simprints_launcher/android-app-outputs/identification, '')" readonly="true()"/>
+      <bind nodeset="/data/info/identification_payload_unescaped" type="string" calculate="translate(/data/info/identification_payload_string, '&#92;', '')" readonly="true()"/>
+      <bind nodeset="/data/info/identification_block" type="string" calculate="if(string-length(normalize-space(/data/info/identification_payload_unescaped)) &gt; 0, /data/info/identification_payload_unescaped, if(string-length(normalize-space(/data/info/raw_response_unescaped)) &gt; 0 and contains(/data/info/raw_response_unescaped, '&quot;identification&quot;:'), substring-after(/data/info/raw_response_unescaped, '&quot;identification&quot;:'), ''))" readonly="true()"/>
+      <bind nodeset="/data/info/identification_items_string" type="string" calculate="if(string-length(normalize-space(/data/info/identification_block)) &gt; 0 and contains(/data/info/identification_block, '['), substring-before(substring-after(/data/info/identification_block, '['), ']'), '')" readonly="true()"/>
+      <bind nodeset="/data/info/matches_available" type="string" calculate="if(/data/workflow/matches/match_count &gt; 0, 'true', 'false')" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/action" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/packageName" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-inputs/projectId" type="string" calculate="'SIMPRINTS_PROJECT_ID'" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-inputs/moduleId" type="string" calculate="/data/info/module_id" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-inputs/userId" type="string" calculate="/data/inputs/user/name" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-inputs/versionCode" type="int" calculate="20250102" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-outputs/biometricsComplete" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-outputs/sessionId" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-outputs/deviceId" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-outputs/appVersionName" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-outputs/subjectActions" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-outputs/raw_response" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-outputs/identification" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-outputs/refusalForm/reason" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/simprints_launcher/android-app-outputs/refusalForm/extra" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches" relevant="string-length(normalize-space(/data/workflow/simprints_launcher/android-app-outputs/sessionId)) &gt; 0"/>
+      <bind nodeset="/data/workflow/matches/object_1_string" type="string" calculate="if(string-length(normalize-space(/data/info/identification_items_string)) &gt; 0, if(contains(/data/info/identification_items_string, '},{'), substring-before(/data/info/identification_items_string, '},{'), /data/info/identification_items_string), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/tail_after_1" type="string" calculate="if(contains(/data/info/identification_items_string, '},{'), substring-after(/data/info/identification_items_string, '},{'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/object_2_string" type="string" calculate="if(string-length(normalize-space(/data/workflow/matches/tail_after_1)) &gt; 0, if(contains(/data/workflow/matches/tail_after_1, '},{'), substring-before(/data/workflow/matches/tail_after_1, '},{'), /data/workflow/matches/tail_after_1), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/tail_after_2" type="string" calculate="if(contains(/data/workflow/matches/tail_after_1, '},{'), substring-after(/data/workflow/matches/tail_after_1, '},{'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/object_3_string" type="string" calculate="if(string-length(normalize-space(/data/workflow/matches/tail_after_2)) &gt; 0, if(contains(/data/workflow/matches/tail_after_2, '},{'), substring-before(/data/workflow/matches/tail_after_2, '},{'), /data/workflow/matches/tail_after_2), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/tail_after_3" type="string" calculate="if(contains(/data/workflow/matches/tail_after_2, '},{'), substring-after(/data/workflow/matches/tail_after_2, '},{'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/object_4_string" type="string" calculate="if(string-length(normalize-space(/data/workflow/matches/tail_after_3)) &gt; 0, if(contains(/data/workflow/matches/tail_after_3, '},{'), substring-before(/data/workflow/matches/tail_after_3, '},{'), /data/workflow/matches/tail_after_3), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/tail_after_4" type="string" calculate="if(contains(/data/workflow/matches/tail_after_3, '},{'), substring-after(/data/workflow/matches/tail_after_3, '},{'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/object_5_string" type="string" calculate="if(string-length(normalize-space(/data/workflow/matches/tail_after_4)) &gt; 0, if(contains(/data/workflow/matches/tail_after_4, '},{'), substring-before(/data/workflow/matches/tail_after_4, '},{'), /data/workflow/matches/tail_after_4), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_1/guid" type="string" calculate="if(contains(/data/workflow/matches/object_1_string, '&quot;guid&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_1_string, '&quot;guid&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_1/confidence" type="string" calculate="if(contains(/data/workflow/matches/object_1_string, '&quot;confidence&quot;:'), substring-before(substring-after(/data/workflow/matches/object_1_string, '&quot;confidence&quot;:'), ','), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_1/confidence_band" type="string" calculate="if(contains(/data/workflow/matches/object_1_string, '&quot;confidenceBand&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_1_string, '&quot;confidenceBand&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_2/guid" type="string" calculate="if(contains(/data/workflow/matches/object_2_string, '&quot;guid&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_2_string, '&quot;guid&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_2/confidence" type="string" calculate="if(contains(/data/workflow/matches/object_2_string, '&quot;confidence&quot;:'), substring-before(substring-after(/data/workflow/matches/object_2_string, '&quot;confidence&quot;:'), ','), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_2/confidence_band" type="string" calculate="if(contains(/data/workflow/matches/object_2_string, '&quot;confidenceBand&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_2_string, '&quot;confidenceBand&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_3/guid" type="string" calculate="if(contains(/data/workflow/matches/object_3_string, '&quot;guid&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_3_string, '&quot;guid&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_3/confidence" type="string" calculate="if(contains(/data/workflow/matches/object_3_string, '&quot;confidence&quot;:'), substring-before(substring-after(/data/workflow/matches/object_3_string, '&quot;confidence&quot;:'), ','), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_3/confidence_band" type="string" calculate="if(contains(/data/workflow/matches/object_3_string, '&quot;confidenceBand&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_3_string, '&quot;confidenceBand&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_4/guid" type="string" calculate="if(contains(/data/workflow/matches/object_4_string, '&quot;guid&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_4_string, '&quot;guid&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_4/confidence" type="string" calculate="if(contains(/data/workflow/matches/object_4_string, '&quot;confidence&quot;:'), substring-before(substring-after(/data/workflow/matches/object_4_string, '&quot;confidence&quot;:'), ','), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_4/confidence_band" type="string" calculate="if(contains(/data/workflow/matches/object_4_string, '&quot;confidenceBand&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_4_string, '&quot;confidenceBand&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_5/guid" type="string" calculate="if(contains(/data/workflow/matches/object_5_string, '&quot;guid&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_5_string, '&quot;guid&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_5/confidence" type="string" calculate="if(contains(/data/workflow/matches/object_5_string, '&quot;confidence&quot;:'), substring-before(substring-after(/data/workflow/matches/object_5_string, '&quot;confidence&quot;:'), ','), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_5/confidence_band" type="string" calculate="if(contains(/data/workflow/matches/object_5_string, '&quot;confidenceBand&quot;:&quot;'), substring-before(substring-after(/data/workflow/matches/object_5_string, '&quot;confidenceBand&quot;:&quot;'), '&quot;'), '')" readonly="true()"/>
+      <bind nodeset="/data/workflow/matches/match_count" type="int" calculate="
+        (if(string-length(normalize-space(/data/workflow/matches/match_1/guid)) &gt; 0, 1, 0) +
+         if(string-length(normalize-space(/data/workflow/matches/match_2/guid)) &gt; 0, 1, 0) +
+         if(string-length(normalize-space(/data/workflow/matches/match_3/guid)) &gt; 0, 1, 0) +
+         if(string-length(normalize-space(/data/workflow/matches/match_4/guid)) &gt; 0, 1, 0) +
+         if(string-length(normalize-space(/data/workflow/matches/match_5/guid)) &gt; 0, 1, 0))" readonly="true()"/>
+      <bind nodeset="/data/workflow/selection" relevant="string-length(normalize-space(/data/workflow/simprints_launcher/android-app-outputs/sessionId)) &gt; 0"/>
+      <bind nodeset="/data/workflow/selection/suggested_guid" type="string" calculate="/data/workflow/matches/match_1/guid" readonly="true()"/>
+      <bind nodeset="/data/workflow/selection/match_outcome" type="string"/>
+      <bind nodeset="/data/workflow/selection/linked_contact/_id" type="string" required="/data/workflow/selection/match_outcome = 'linked'" constraintMessage="Select a patient or choose 'No matching patient'."/>
+      <bind nodeset="/data/workflow/selection/linked_contact/name" type="string" readonly="true()"/>
+      <bind nodeset="/data/workflow/selection/linked_contact/simprints_subject_id" type="string" readonly="true()"/>
+      <bind nodeset="/data/results/biometrics_complete" type="string" calculate="/data/workflow/simprints_launcher/android-app-outputs/biometricsComplete" readonly="true()"/>
+      <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" calculate="concat('uuid:', uuid())"/>
+    </model>
+  </h:head>
+  <h:body class="pages">
+    <group appearance="field-list" ref="/data/workflow">
+      <group appearance="android-app-launcher" ref="/data/workflow/simprints_launcher">
+      <input ref="/data/workflow/simprints_launcher/action" appearance="hidden">
+        <label>action</label>
+      </input>
+      <group appearance="android-app-inputs" ref="/data/workflow/simprints_launcher/android-app-inputs">
+        <input ref="/data/workflow/simprints_launcher/android-app-inputs/projectId" appearance="hidden">
+          <label>projectId</label>
+        </input>
+        <input ref="/data/workflow/simprints_launcher/android-app-inputs/moduleId" appearance="hidden">
+          <label>moduleId</label>
+        </input>
+        <input ref="/data/workflow/simprints_launcher/android-app-inputs/userId" appearance="hidden">
+          <label>userId</label>
+        </input>
+        <input ref="/data/workflow/simprints_launcher/android-app-inputs/versionCode" appearance="hidden">
+          <label>versionCode</label>
+        </input>
+      </group>
+      <group appearance="android-app-outputs" ref="/data/workflow/simprints_launcher/android-app-outputs">
+        <input ref="/data/workflow/simprints_launcher/android-app-outputs/biometricsComplete" appearance="hidden">
+          <label>biometricsComplete</label>
+        </input>
+        <input ref="/data/workflow/simprints_launcher/android-app-outputs/sessionId" appearance="hidden">
+          <label>sessionId</label>
+        </input>
+        <input ref="/data/workflow/simprints_launcher/android-app-outputs/deviceId" appearance="hidden">
+          <label>deviceId</label>
+        </input>
+        <input ref="/data/workflow/simprints_launcher/android-app-outputs/appVersionName" appearance="hidden">
+          <label>appVersionName</label>
+        </input>
+        <input ref="/data/workflow/simprints_launcher/android-app-outputs/subjectActions" appearance="hidden">
+          <label>subjectActions</label>
+        </input>
+        <input ref="/data/workflow/simprints_launcher/android-app-outputs/raw_response" appearance="hidden">
+          <label>raw_response</label>
+        </input>
+        <input ref="/data/workflow/simprints_launcher/android-app-outputs/identification" appearance="hidden">
+          <label>identification</label>
+        </input>
+        <group appearance="android-app-object" ref="/data/workflow/simprints_launcher/android-app-outputs/refusalForm">
+          <input ref="/data/workflow/simprints_launcher/android-app-outputs/refusalForm/reason" appearance="hidden">
+            <label>reason</label>
+          </input>
+          <input ref="/data/workflow/simprints_launcher/android-app-outputs/refusalForm/extra" appearance="hidden">
+            <label>extra</label>
+          </input>
+        </group>
+      </group>
+      </group>
+      <group ref="/data/workflow/matches">
+      <label ref="jr:itext('/data/workflow/matches:label')"/>
+      <group ref="/data/workflow/matches/match_1" relevant="string-length(normalize-space(/data/workflow/matches/match_1/guid)) &gt; 0">
+        <label ref="jr:itext('/data/workflow/matches/match_1:label')"/>
+        <input ref="/data/workflow/matches/match_1/guid" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/guid:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_1/confidence" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_1/confidence_band" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence_band:label')"/>
+        </input>
+      </group>
+      <group ref="/data/workflow/matches/match_2" relevant="string-length(normalize-space(/data/workflow/matches/match_2/guid)) &gt; 0">
+        <label ref="jr:itext('/data/workflow/matches/match_2:label')"/>
+        <input ref="/data/workflow/matches/match_2/guid" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/guid:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_2/confidence" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_2/confidence_band" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence_band:label')"/>
+        </input>
+      </group>
+      <group ref="/data/workflow/matches/match_3" relevant="string-length(normalize-space(/data/workflow/matches/match_3/guid)) &gt; 0">
+        <label ref="jr:itext('/data/workflow/matches/match_3:label')"/>
+        <input ref="/data/workflow/matches/match_3/guid" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/guid:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_3/confidence" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_3/confidence_band" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence_band:label')"/>
+        </input>
+      </group>
+      <group ref="/data/workflow/matches/match_4" relevant="string-length(normalize-space(/data/workflow/matches/match_4/guid)) &gt; 0">
+        <label ref="jr:itext('/data/workflow/matches/match_4:label')"/>
+        <input ref="/data/workflow/matches/match_4/guid" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/guid:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_4/confidence" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_4/confidence_band" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence_band:label')"/>
+        </input>
+      </group>
+      <group ref="/data/workflow/matches/match_5" relevant="string-length(normalize-space(/data/workflow/matches/match_5/guid)) &gt; 0">
+        <label ref="jr:itext('/data/workflow/matches/match_5:label')"/>
+        <input ref="/data/workflow/matches/match_5/guid" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/guid:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_5/confidence" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence:label')"/>
+        </input>
+        <input ref="/data/workflow/matches/match_5/confidence_band" readonly="true()">
+          <label ref="jr:itext('/data/workflow/matches/match_1/confidence_band:label')"/>
+        </input>
+      </group>
+      </group>
+      <group ref="/data/workflow/selection">
+      <input ref="/data/workflow/selection/suggested_guid" readonly="true()" relevant="string-length(normalize-space(/data/workflow/matches/match_1/guid)) &gt; 0">
+        <label ref="jr:itext('/data/workflow/selection/suggested_guid:label')"/>
+      </input>
+      <select1 ref="/data/workflow/selection/match_outcome">
+        <label ref="jr:itext('/data/workflow/selection/match_outcome:label')"/>
+        <item>
+          <label ref="jr:itext('/data/workflow/selection/match_outcome/linked:label')"/>
+          <value>linked</value>
+        </item>
+        <item>
+          <label ref="jr:itext('/data/workflow/selection/match_outcome/no_match:label')"/>
+          <value>no_match</value>
+        </item>
+      </select1>
+      <group ref="/data/workflow/selection/linked_contact" relevant="/data/workflow/selection/match_outcome = 'linked'">
+        <input appearance="select-contact type-person" ref="/data/workflow/selection/linked_contact/_id">
+          <label ref="jr:itext('/data/workflow/selection/linked_contact/_id:label')"/>
+        </input>
+        <input ref="/data/workflow/selection/linked_contact/name" appearance="hidden">
+          <label>Linked contact name</label>
+        </input>
+        <input ref="/data/workflow/selection/linked_contact/simprints_subject_id" appearance="hidden">
+          <label>Linked contact Simprints ID</label>
+        </input>
+      </group>
+      <input ref="/data/results/biometrics_complete">
+        <label ref="jr:itext('/data/results/biometrics_complete:label')"/>
+      </input>
+      </group>
+    </group>
+  </h:body>
+</h:html>
